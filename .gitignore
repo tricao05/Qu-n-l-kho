@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build & TypeScript cache
+dist/
+*.tsbuildinfo
+
+# Local secrets & DB backups
+backend/.env
+backend/backups/*.sql
+
+# OS & Logs
+.DS_Store
+*.log
