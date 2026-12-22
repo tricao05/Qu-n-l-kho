@@ -28,7 +28,6 @@ interface NavItemConfig {
   matchPrefixes: string[];
   roles: RoleCode[];
   icon: React.ComponentType<{ className?: string }>;
-  ucTag: string;
   getPathForRole?: (role: RoleCode) => string;
 }
 
@@ -40,7 +39,6 @@ const NAV_ITEMS: NavItemConfig[] = [
     matchPrefixes: ['/inventory'],
     roles: ['QUAN_TRI', 'THU_KHO', 'NHAN_VIEN_KHO', 'TRUONG_PHONG_KD', 'DAI_LY'],
     icon: Boxes,
-    ucTag: 'UC13–15',
   },
   {
     id: 'inbound',
@@ -49,7 +47,6 @@ const NAV_ITEMS: NavItemConfig[] = [
     matchPrefixes: ['/inbound'],
     roles: ['QUAN_TRI', 'THU_KHO', 'NHAN_VIEN_KHO'],
     icon: PackagePlus,
-    ucTag: 'UC10–12',
   },
   {
     id: 'orders',
@@ -58,7 +55,6 @@ const NAV_ITEMS: NavItemConfig[] = [
     matchPrefixes: ['/orders'],
     roles: ['QUAN_TRI', 'DAI_LY', 'TRUONG_PHONG_KD', 'NHAN_VIEN_KHO', 'THU_KHO', 'KE_TOAN'],
     icon: ClipboardList,
-    ucTag: 'UC16–20',
     getPathForRole: (role) => (role === 'DAI_LY' ? '/orders/new' : '/orders'),
   },
   {
@@ -68,7 +64,6 @@ const NAV_ITEMS: NavItemConfig[] = [
     matchPrefixes: ['/delivery'],
     roles: ['QUAN_TRI', 'NHAN_VIEN_KHO', 'THU_KHO'],
     icon: Truck,
-    ucTag: 'UC21–23',
   },
   {
     id: 'returns',
@@ -77,7 +72,6 @@ const NAV_ITEMS: NavItemConfig[] = [
     matchPrefixes: ['/returns'],
     roles: ['QUAN_TRI', 'NHAN_VIEN_KHO', 'KE_TOAN', 'THU_KHO', 'DAI_LY'],
     icon: RotateCcw,
-    ucTag: 'UC25–26',
   },
   {
     id: 'debt',
@@ -86,7 +80,6 @@ const NAV_ITEMS: NavItemConfig[] = [
     matchPrefixes: ['/debt'],
     roles: ['QUAN_TRI', 'KE_TOAN', 'TRUONG_PHONG_KD', 'DAI_LY'],
     icon: Wallet,
-    ucTag: 'UC27–28',
   },
   {
     id: 'reports',
@@ -95,7 +88,6 @@ const NAV_ITEMS: NavItemConfig[] = [
     matchPrefixes: ['/reports'],
     roles: ['QUAN_TRI', 'TRUONG_PHONG_KD', 'KE_TOAN', 'THU_KHO'],
     icon: BarChart3,
-    ucTag: 'UC29–31',
   },
   {
     id: 'master',
@@ -104,7 +96,6 @@ const NAV_ITEMS: NavItemConfig[] = [
     matchPrefixes: ['/catalog', '/dealers', '/admin'],
     roles: ['QUAN_TRI', 'THU_KHO', 'TRUONG_PHONG_KD', 'KE_TOAN', 'NHAN_VIEN_KHO'],
     icon: Database,
-    ucTag: 'UC04–09·24',
     getPathForRole: (role) => {
       if (role === 'QUAN_TRI') return '/admin';
       if (role === 'TRUONG_PHONG_KD' || role === 'KE_TOAN') return '/dealers';
@@ -115,7 +106,6 @@ const NAV_ITEMS: NavItemConfig[] = [
 
 interface PageMeta {
   title: string;
-  ucBadge: string;
   subtitle: string;
 }
 
@@ -124,7 +114,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/admin',
     meta: {
       title: 'Quản trị Hệ thống',
-      ucBadge: 'UC04 · UC05 · UC06',
       subtitle: 'Tài khoản, phân quyền RBAC, nhật ký hệ thống & sao lưu SQL',
     },
   },
@@ -132,7 +121,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/catalog',
     meta: {
       title: 'Danh mục Hàng hóa & NCC',
-      ucBadge: 'UC07 · UC08',
       subtitle: 'Quản lý SKU FMCG, đơn giá, quy cách & nhà cung cấp',
     },
   },
@@ -140,7 +128,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/dealers',
     meta: {
       title: 'Đại lý & Hạn mức Tín dụng',
-      ucBadge: 'UC09 · UC24',
       subtitle: 'Hồ sơ đại lý 3 miền & cấu hình trần hạn mức công nợ',
     },
   },
@@ -148,7 +135,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/inbound',
     meta: {
       title: 'Quản lý Nhập kho',
-      ucBadge: 'UC10 · UC11 · UC12',
       subtitle: 'Lập phiếu nhập gắn Số lô + HSD bắt buộc & hàng đợi Thủ kho duyệt',
     },
   },
@@ -156,7 +142,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/inventory',
     meta: {
       title: 'Tồn kho 3 Kho & Kiểm kê',
-      ucBadge: 'UC13 · UC14 · UC15',
       subtitle: 'Theo dõi tồn theo lô, cảnh báo cận hạn ≤15d/≤30d & kiểm kê chênh lệch',
     },
   },
@@ -164,7 +149,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/orders/new',
     meta: {
       title: 'Tạo Đơn hàng & Kiểm tra Hạn mức',
-      ucBadge: 'UC16 · UC17',
       subtitle: 'Đặt hàng kèm kiểm soát hạn mức tín dụng thời gian thực',
     },
   },
@@ -172,7 +156,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/orders',
     meta: {
       title: 'Quản lý Đơn hàng',
-      ucBadge: 'UC18 · UC19 · UC20',
       subtitle: 'Vòng đời đơn hàng, hủy đơn trước giao & TPKD phê duyệt',
     },
   },
@@ -180,7 +163,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/delivery',
     meta: {
       title: 'Xuất kho FEFO & Giao hàng',
-      ucBadge: 'UC21 · UC22 · UC23',
       subtitle: 'Phân bổ lô ưu tiên hết hạn trước, khóa giao dịch & ghi sổ công nợ',
     },
   },
@@ -188,7 +170,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/returns',
     meta: {
       title: 'Trả hàng & Điều chỉnh Công nợ',
-      ucBadge: 'UC25 · UC26',
       subtitle: 'Phiếu trả từ phiếu xuất đã giao & Kế toán xác nhận giảm nợ',
     },
   },
@@ -196,7 +177,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/debt',
     meta: {
       title: 'Công nợ & Thanh toán',
-      ucBadge: 'UC27 · UC28',
       subtitle: 'Theo dõi công nợ 6 tháng, sổ cái đại lý & ghi nhận thu tiền mở khóa hạn mức',
     },
   },
@@ -204,7 +184,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/reports',
     meta: {
       title: 'Báo cáo & Thống kê Điều hành',
-      ucBadge: 'UC29 · UC30 · UC31',
       subtitle: 'Doanh thu kho/SKU, rủi ro tồn kho, công nợ quá hạn & xuất Excel/PDF',
     },
   },
@@ -212,7 +191,6 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: PageMeta }> = [
     match: (p) => p === '/password',
     meta: {
       title: 'Bảo mật & Đổi mật khẩu',
-      ucBadge: 'UC02 · UC03',
       subtitle: 'Cập nhật mật khẩu tài khoản KINETIC ERP',
     },
   },
@@ -240,7 +218,6 @@ export const KineticShell: React.FC<{ children: React.ReactNode }> = ({ children
   const pageMeta =
     ROUTE_META.find((r) => r.match(location.pathname))?.meta || {
       title: 'KINETIC ERP',
-      ucBadge: 'ERP',
       subtitle: 'Hệ thống Quản lý Kho & Phân phối FMCG',
     };
 
@@ -335,10 +312,8 @@ export const KineticShell: React.FC<{ children: React.ReactNode }> = ({ children
                     <Icon className="w-4 h-4 shrink-0" />
                     <span className="text-[13px] font-bold truncate">{item.label}</span>
                   </div>
-                  {isActive ? (
+                  {isActive && (
                     <span className="w-2.5 h-2.5 rounded-full bg-[#BEF264] border border-[#0F172A] shrink-0" />
-                  ) : (
-                    <span className="font-mono text-[10px] text-[#475569]">{item.ucTag}</span>
                   )}
                 </NavLink>
               );
@@ -365,7 +340,7 @@ export const KineticShell: React.FC<{ children: React.ReactNode }> = ({ children
             <Link
               to="/password"
               className="text-[11px] font-semibold text-[#475569] hover:text-[#0F172A]"
-              title="Đổi mật khẩu (UC02)"
+              title="Đổi mật khẩu"
             >
               Mật khẩu
             </Link>
@@ -381,9 +356,6 @@ export const KineticShell: React.FC<{ children: React.ReactNode }> = ({ children
               <h1 className="text-xl font-extrabold font-display text-[#0F172A] tracking-tight">
                 {pageMeta.title}
               </h1>
-              <span className="kinetic-pill bg-[#E8EEFC] text-[#1D4ED8] font-mono">
-                {pageMeta.ucBadge}
-              </span>
             </div>
             <p className="text-xs text-[#475569] mt-0.5 truncate">{pageMeta.subtitle}</p>
           </div>
@@ -411,7 +383,7 @@ export const KineticShell: React.FC<{ children: React.ReactNode }> = ({ children
             <Link
               to="/password"
               className="kinetic-btn-secondary py-1.5 px-2.5 text-xs"
-              title="Đổi mật khẩu (UC02)"
+              title="Đổi mật khẩu"
             >
               <KeyRound className="w-3.5 h-3.5" />
               <span className="hidden md:inline">Đổi MK</span>
@@ -442,7 +414,7 @@ export const KineticShell: React.FC<{ children: React.ReactNode }> = ({ children
                 }`
               }
             >
-              Hàng hóa &amp; NCC (UC07–08)
+              Hàng hóa &amp; NCC
             </NavLink>
             {(roleCode === 'QUAN_TRI' ||
               roleCode === 'TRUONG_PHONG_KD' ||
@@ -457,7 +429,7 @@ export const KineticShell: React.FC<{ children: React.ReactNode }> = ({ children
                   }`
                 }
               >
-                Đại lý &amp; Hạn mức (UC09 · UC24)
+                Đại lý &amp; Hạn mức
               </NavLink>
             )}
             {roleCode === 'QUAN_TRI' && (
@@ -469,7 +441,7 @@ export const KineticShell: React.FC<{ children: React.ReactNode }> = ({ children
                   }`
                 }
               >
-                Quản trị HT (UC04–06)
+                Quản trị HT
               </NavLink>
             )}
           </div>
@@ -486,7 +458,7 @@ export const KineticShell: React.FC<{ children: React.ReactNode }> = ({ children
                 }`
               }
             >
-              Danh sách Đơn hàng (UC18–20)
+              Danh sách Đơn hàng
             </NavLink>
             {(roleCode === 'DAI_LY' || roleCode === 'TRUONG_PHONG_KD' || roleCode === 'QUAN_TRI') && (
               <NavLink
@@ -497,7 +469,7 @@ export const KineticShell: React.FC<{ children: React.ReactNode }> = ({ children
                   }`
                 }
               >
-                + Tạo đơn &amp; Kiểm tra Tín dụng (UC16–17)
+                + Tạo đơn &amp; Kiểm tra Tín dụng
               </NavLink>
             )}
           </div>

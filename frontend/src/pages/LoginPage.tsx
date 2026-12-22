@@ -66,7 +66,6 @@ export const LoginPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <span className="kinetic-pill bg-[#BEF264] text-[#0F172A] font-mono">UC01</span>
             </div>
 
             <h1 className="font-display font-extrabold text-2xl text-[#0F172A] leading-tight">
@@ -134,7 +133,7 @@ export const LoginPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 font-bold text-[#1D4ED8] hover:underline"
             >
               <KeyRound className="w-3.5 h-3.5" />
-              Quên mật khẩu / OTP (UC03)
+              Quên mật khẩu / OTP
             </Link>
             {user ? (
               <Link
@@ -145,7 +144,7 @@ export const LoginPage: React.FC = () => {
               </Link>
             ) : (
               <Link to="/password" className="font-semibold text-[#475569] hover:text-[#0F172A]">
-                Đổi mật khẩu (UC02)
+                Đổi mật khẩu
               </Link>
             )}
           </div>
@@ -211,7 +210,7 @@ export const LoginPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#BEF264]" />
               <span>
-                Kịch bản kiểm thử UC17: Chọn Hoàng Gia DL-098 (Sát trần 190M/200M) để test chặn tín dụng.
+                Kịch bản kiểm thử hạn mức: Chọn Hoàng Gia DL-098 (Sát trần 190M/200M) để test chặn tín dụng.
               </span>
             </div>
           </div>

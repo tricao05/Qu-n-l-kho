@@ -44,7 +44,7 @@ export const InventoryPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  // Stocktake modal (UC14)
+  // Stocktake modal
   const [stOpen, setStOpen] = useState(false);
   const [stKhoId, setStKhoId] = useState('');
   const [stGhiChu, setStGhiChu] = useState('Kiểm kê định kỳ cuối tuần');
@@ -140,7 +140,7 @@ export const InventoryPage: React.FC = () => {
       setTab('stocktakes');
       setNotice({
         type: 'success',
-        message: 'Đã lập phiếu kiểm kê (UC14). Thủ kho có thể duyệt điều chỉnh chênh lệch tồn kho.',
+        message: 'Đã lập phiếu kiểm kê. Thủ kho có thể duyệt điều chỉnh chênh lệch tồn kho.',
       });
       await loadAll();
     } catch (err: any) {
@@ -156,7 +156,7 @@ export const InventoryPage: React.FC = () => {
       await api.post(`/api/inventory/stocktakes/${id}/approve`, {});
       setNotice({
         type: 'success',
-        message: `Đã duyệt phiếu kiểm kê #${id} và cập nhật tồn kho theo số lượng thực tế (UC14).`,
+        message: `Đã duyệt phiếu kiểm kê #${id} và cập nhật tồn kho theo số lượng thực tế.`,
       });
       await loadAll();
     } catch (err: any) {
@@ -200,14 +200,14 @@ export const InventoryPage: React.FC = () => {
         <KpiCard
           label={`Cận hạn ≤ ${expiryWindow} ngày`}
           value={nearExpiryRows.length}
-          hint="Cảnh báo hạn sử dụng (UC15)"
+          hint="Cảnh báo hạn sử dụng"
           tone={nearExpiryRows.length > 0 ? 'warn' : 'white'}
           icon={<Clock className="w-5 h-5 text-[#92400E]" />}
         />
         <KpiCard
           label="Tồn hàng lỗi / trả về"
           value={formatNumber(totalDefective)}
-          hint={`${stocktakes.length} phiếu kiểm kê (UC14)`}
+          hint={`${stocktakes.length} phiếu kiểm kê`}
           tone="lime"
           icon={<ClipboardCheck className="w-5 h-5 text-[#0F172A]" />}
         />
@@ -222,7 +222,7 @@ export const InventoryPage: React.FC = () => {
               tab === 'stock' ? 'bg-[#1D4ED8] text-white' : 'bg-white text-[#0F172A]'
             }`}
           >
-            Tồn kho theo Lô (UC13)
+            Tồn kho theo Lô
           </button>
           {canViewNearExpiry && (
             <button
@@ -232,7 +232,7 @@ export const InventoryPage: React.FC = () => {
                 tab === 'near-expiry' ? 'bg-[#BE123C] text-white' : 'bg-white text-[#0F172A]'
               }`}
             >
-              Cảnh báo Cận hạn ({nearExpiryRows.length}) · UC15
+              Cảnh báo Cận hạn ({nearExpiryRows.length})
             </button>
           )}
           {canViewStocktakes && (
@@ -243,7 +243,7 @@ export const InventoryPage: React.FC = () => {
                 tab === 'stocktakes' ? 'bg-[#1D4ED8] text-white' : 'bg-white text-[#0F172A]'
               }`}
             >
-              Kiểm kê &amp; Chênh lệch ({stocktakes.length}) · UC14
+              Kiểm kê &amp; Chênh lệch ({stocktakes.length})
             </button>
           )}
         </div>
@@ -450,7 +450,7 @@ export const InventoryPage: React.FC = () => {
                 <th>Ngày kiểm kê</th>
                 <th>Ghi chú</th>
                 <th>Trạng thái</th>
-                <th className="text-right">Phê duyệt (UC14)</th>
+                <th className="text-right">Phê duyệt</th>
               </tr>
             </thead>
             <tbody>
@@ -491,7 +491,7 @@ export const InventoryPage: React.FC = () => {
       <Modal
         open={stOpen}
         onClose={() => setStOpen(false)}
-        title="Tạo Phiếu kiểm kê Kho (UC14)"
+        title="Tạo Phiếu kiểm kê Kho"
         subtitle="Nhập số lượng thực tế từng lô để tính chênh lệch và trình Thủ kho duyệt"
         maxWidth="max-w-3xl"
       >

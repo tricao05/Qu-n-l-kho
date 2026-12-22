@@ -149,13 +149,13 @@ export const InboundPage: React.FC = () => {
         return;
       }
       if (!r.ma_lo.trim()) {
-        setNotice({ type: 'error', message: `Dòng #${i + 1}: Số lô (Lot) là bắt buộc (UC11).` });
+        setNotice({ type: 'error', message: `Dòng #${i + 1}: Số lô (Lot) là bắt buộc.` });
         return;
       }
       if (!r.han_su_dung || r.han_su_dung <= today) {
         setNotice({
           type: 'error',
-          message: `Dòng #${i + 1}: Hạn sử dụng (${r.han_su_dung}) phải lớn hơn ngày hôm nay (${today}) (UC11).`,
+          message: `Dòng #${i + 1}: Hạn sử dụng (${r.han_su_dung}) phải lớn hơn ngày hôm nay (${today}).`,
         });
         return;
       }
@@ -183,7 +183,7 @@ export const InboundPage: React.FC = () => {
       setCreateOpen(false);
       setNotice({
         type: 'success',
-        message: 'Đã tạo phiếu nhập kho (trạng thái Chờ duyệt - UC10/UC11). Chờ Thủ kho phê duyệt nhập tồn.',
+        message: 'Đã tạo phiếu nhập kho (trạng thái Chờ duyệt). Chờ Thủ kho phê duyệt nhập tồn.',
       });
       await loadData();
     } catch (err: any) {
@@ -209,7 +209,7 @@ export const InboundPage: React.FC = () => {
       await api.post(`/api/inbound/${id}/approve`, {});
       setNotice({
         type: 'success',
-        message: `Đã duyệt phiếu nhập #${id} và cộng tồn kho theo từng lô (UC12).`,
+        message: `Đã duyệt phiếu nhập #${id} và cộng tồn kho theo từng lô.`,
       });
       await loadData();
     } catch (err: any) {
@@ -242,7 +242,7 @@ export const InboundPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <KpiCard label="Tổng phiếu nhập" value={receipts.length} tone="cobalt" />
         <KpiCard
-          label="Chờ Thủ kho duyệt (UC12)"
+          label="Chờ Thủ kho duyệt"
           value={pendingCount}
           tone={pendingCount > 0 ? 'warn' : 'white'}
           hint="Cộng tồn kho ngay khi duyệt"
@@ -279,7 +279,7 @@ export const InboundPage: React.FC = () => {
           {canCreate && (
             <button type="button" onClick={openCreateModal} className="kinetic-btn-lime py-1.5 px-3 text-xs">
               <PackagePlus className="w-3.5 h-3.5" />
-              Lập Phiếu nhập (UC10·11)
+              Lập Phiếu nhập
             </button>
           )}
         </div>
@@ -366,7 +366,7 @@ export const InboundPage: React.FC = () => {
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Lập Phiếu nhập kho gắn Lô & Hạn sử dụng (UC10 · UC11)"
+        title="Lập Phiếu nhập kho gắn Lô & Hạn sử dụng"
         subtitle="Bắt buộc nhập Số lô (Lot) và Hạn sử dụng > ngày hôm nay"
         maxWidth="max-w-4xl"
       >

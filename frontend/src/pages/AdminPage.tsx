@@ -254,7 +254,7 @@ export const AdminPage: React.FC = () => {
             }`}
           >
             <UserCog className="w-3.5 h-3.5" />
-            Người dùng &amp; Vai trò (UC04)
+            Người dùng &amp; Vai trò
           </button>
           <button
             type="button"
@@ -264,7 +264,7 @@ export const AdminPage: React.FC = () => {
             }`}
           >
             <Activity className="w-3.5 h-3.5" />
-            Nhật ký hệ thống (UC05)
+            Nhật ký hệ thống
           </button>
           <button
             type="button"
@@ -274,7 +274,7 @@ export const AdminPage: React.FC = () => {
             }`}
           >
             <DatabaseBackup className="w-3.5 h-3.5" />
-            Sao lưu &amp; Phục hồi SQL (UC06)
+            Sao lưu &amp; Phục hồi SQL
           </button>
         </div>
 
@@ -448,7 +448,7 @@ export const AdminPage: React.FC = () => {
                     <th>Tên tệp sao lưu</th>
                     <th>Kích thước</th>
                     <th>Thời gian tạo</th>
-                    <th className="text-right">Phục hồi (UC06)</th>
+                    <th className="text-right">Phục hồi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -486,7 +486,7 @@ export const AdminPage: React.FC = () => {
       <Modal
         open={userModalOpen}
         onClose={() => setUserModalOpen(false)}
-        title={editingUser ? `Chỉnh sửa tài khoản #${editingUser.id}` : 'Tạo tài khoản mới (UC04)'}
+        title={editingUser ? `Chỉnh sửa tài khoản #${editingUser.id}` : 'Tạo tài khoản mới'}
       >
         <form onSubmit={handleSaveUser} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

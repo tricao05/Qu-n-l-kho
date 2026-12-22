@@ -11,13 +11,13 @@ export const PasswordPage: React.FC<{ initialTab?: 'change' | 'forgot' }> = ({
   const { user, updateToken } = useAuth();
   const [tab, setTab] = useState<'change' | 'forgot'>(user ? initialTab : 'forgot');
 
-  // UC02 Change Password
+  // Change Password
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [changeBusy, setChangeBusy] = useState(false);
 
-  // UC03 Forgot Password
+  // Forgot Password
   const [forgotEmail, setForgotEmail] = useState('thukho@kinetic-erp.vn');
   const [otpCode, setOtpCode] = useState('');
   const [demoOtpBanner, setDemoOtpBanner] = useState<string | null>(null);
@@ -52,7 +52,7 @@ export const PasswordPage: React.FC<{ initialTab?: 'change' | 'forgot' }> = ({
       }
       setNotice({
         type: 'success',
-        message: data?.message || 'Đổi mật khẩu thành công (UC02). Token phiên mới đã được cập nhật.',
+        message: data?.message || 'Đổi mật khẩu thành công. Token phiên mới đã được cập nhật.',
       });
       setCurrentPassword('');
       setNewPassword('');
@@ -108,7 +108,7 @@ export const PasswordPage: React.FC<{ initialTab?: 'change' | 'forgot' }> = ({
       const data = res?.data || res;
       setNotice({
         type: 'success',
-        message: data?.message || 'Đặt lại mật khẩu thành công (UC03). Bạn có thể đăng nhập ngay.',
+        message: data?.message || 'Đặt lại mật khẩu thành công. Bạn có thể đăng nhập ngay.',
       });
       setResetPassword('');
     } catch (err: any) {
@@ -132,7 +132,7 @@ export const PasswordPage: React.FC<{ initialTab?: 'change' | 'forgot' }> = ({
               tab === 'change' ? 'bg-[#1D4ED8] text-white' : 'bg-white text-[#0F172A]'
             }`}
           >
-            Đổi mật khẩu (UC02)
+            Đổi mật khẩu
           </button>
           <button
             type="button"
@@ -144,7 +144,7 @@ export const PasswordPage: React.FC<{ initialTab?: 'change' | 'forgot' }> = ({
               tab === 'forgot' ? 'bg-[#1D4ED8] text-white' : 'bg-white text-[#0F172A]'
             }`}
           >
-            Quên mật khẩu · OTP 6 số (UC03)
+            Quên mật khẩu · OTP 6 số
           </button>
         </div>
 
@@ -169,7 +169,6 @@ export const PasswordPage: React.FC<{ initialTab?: 'change' | 'forgot' }> = ({
                   : 'Bạn cần đăng nhập trước khi sử dụng chức năng Đổi mật khẩu.'}
               </p>
             </div>
-            <span className="kinetic-pill bg-[#BEF264] text-[#0F172A] font-mono">UC02</span>
           </div>
 
           {!user ? (
@@ -233,7 +232,6 @@ export const PasswordPage: React.FC<{ initialTab?: 'change' | 'forgot' }> = ({
                 Nhập email tài khoản để nhận mã OTP xác thực 6 chữ số (Demo hiển thị trực tiếp OTP).
               </p>
             </div>
-            <span className="kinetic-pill bg-[#DBEAFE] text-[#1D4ED8] font-mono">UC03</span>
           </div>
 
           {demoOtpBanner && (

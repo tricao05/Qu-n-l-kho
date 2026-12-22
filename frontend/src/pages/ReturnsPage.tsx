@@ -22,7 +22,7 @@ export const ReturnsPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  // Create return modal (UC25)
+  // Create return modal
   const [createOpen, setCreateOpen] = useState(false);
   const [selectedShipmentId, setSelectedShipmentId] = useState('');
   const [returnReason, setReturnReason] = useState('Hàng móp méo vỏ thùng khi vận chuyển');
@@ -30,7 +30,7 @@ export const ReturnsPage: React.FC = () => {
   const [returnQtyMap, setReturnQtyMap] = useState<Record<string, number>>({});
   const [submitting, setSubmitting] = useState(false);
 
-  // Reject debt reduction modal (UC26)
+  // Reject debt reduction modal
   const [rejectTarget, setRejectTarget] = useState<any | null>(null);
   const [rejectReason, setRejectReason] = useState('');
 
@@ -118,7 +118,7 @@ export const ReturnsPage: React.FC = () => {
       setCreateOpen(false);
       setNotice({
         type: 'success',
-        message: 'Đã tạo phiếu trả hàng khớp lô gốc (UC25). Đang chờ Kế toán xác nhận giảm công nợ.',
+        message: 'Đã tạo phiếu trả hàng khớp lô gốc. Đang chờ Kế toán xác nhận giảm công nợ.',
       });
       await loadData();
     } catch (err: any) {
@@ -134,7 +134,7 @@ export const ReturnsPage: React.FC = () => {
       await api.post(`/api/returns/${ret.id}/confirm-debt`, {});
       setNotice({
         type: 'success',
-        message: `Kế toán đã xác nhận giảm công nợ cho phiếu trả ${ret.ma_phieu || `#${ret.id}`} (UC26).`,
+        message: `Kế toán đã xác nhận giảm công nợ cho phiếu trả ${ret.ma_phieu || `#${ret.id}`}.`,
       });
       await loadData();
     } catch (err: any) {
@@ -153,7 +153,7 @@ export const ReturnsPage: React.FC = () => {
       setRejectReason('');
       setNotice({
         type: 'success',
-        message: `Đã từ chối giảm công nợ phiếu trả ${rejectTarget.ma_phieu || `#${rejectTarget.id}`} (UC26).`,
+        message: `Đã từ chối giảm công nợ phiếu trả ${rejectTarget.ma_phieu || `#${rejectTarget.id}`}.`,
       });
       await loadData();
     } catch (err: any) {
@@ -178,7 +178,7 @@ export const ReturnsPage: React.FC = () => {
           icon={<RotateCcw className="w-5 h-5 text-[#BEF264]" />}
         />
         <KpiCard
-          label="Chờ Kế toán xác nhận nợ (UC26)"
+          label="Chờ Kế toán xác nhận nợ"
           value={pendingDebtCount}
           tone={pendingDebtCount > 0 ? 'warn' : 'white'}
           hint="Tách 2 luồng: Xác nhận giảm nợ / Từ chối"
@@ -188,7 +188,7 @@ export const ReturnsPage: React.FC = () => {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-xs font-semibold text-[#475569]">
-          NV Kho tiếp nhận hàng trả khớp đúng Lô gốc đã giao (UC25); Kế toán duyệt giảm công nợ (UC26).
+          NV Kho tiếp nhận hàng trả khớp đúng Lô gốc đã giao; Kế toán duyệt giảm công nợ.
         </div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={loadData} className="kinetic-btn-secondary py-1.5 px-3 text-xs">
@@ -203,7 +203,7 @@ export const ReturnsPage: React.FC = () => {
               className="kinetic-btn-lime py-1.5 px-3 text-xs"
             >
               <Plus className="w-3.5 h-3.5" />
-              Lập Phiếu trả hàng (UC25)
+              Lập Phiếu trả hàng
             </button>
           )}
         </div>
@@ -229,7 +229,7 @@ export const ReturnsPage: React.FC = () => {
                 <th>Lý do trả</th>
                 <th className="text-right">Giá trị đề xuất giảm</th>
                 <th>Trạng thái</th>
-                <th className="text-right">Kế toán xử lý (UC26)</th>
+                <th className="text-right">Kế toán xử lý</th>
               </tr>
             </thead>
             <tbody>
@@ -282,11 +282,11 @@ export const ReturnsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Create Return Receipt Modal (UC25) */}
+      {/* Create Return Receipt Modal */}
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Lập Phiếu Trả hàng từ Phiếu xuất đã giao (UC25)"
+        title="Lập Phiếu Trả hàng từ Phiếu xuất đã giao"
         subtitle="Số lượng trả khớp đúng Lô hàng gốc và cập nhật tồn kho (lỗi hoặc bán được)"
         maxWidth="max-w-3xl"
       >

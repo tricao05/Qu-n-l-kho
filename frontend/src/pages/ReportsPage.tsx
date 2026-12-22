@@ -90,7 +90,7 @@ export const ReportsPage: React.FC = () => {
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 no-print">
         <div className="text-xs font-semibold text-[#475569]">
-          Báo cáo điều hành 3 miền (UC29 Doanh thu · UC30 Rủi ro Tồn kho · UC31 Công nợ Đại lý)
+          Báo cáo điều hành 3 miền (Doanh thu · Rủi ro Tồn kho · Công nợ Đại lý)
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={loadReports} className="kinetic-btn-secondary py-1.5 px-3 text-xs">
@@ -110,9 +110,9 @@ export const ReportsPage: React.FC = () => {
             onChange={(e) => setExportType(e.target.value as 'sales' | 'inventory' | 'debt')}
             className="kinetic-select w-auto py-1.5 text-xs font-bold"
           >
-            <option value="sales">Excel: Doanh thu (UC29)</option>
-            <option value="inventory">Excel: Tồn kho (UC30)</option>
-            <option value="debt">Excel: Công nợ (UC31)</option>
+            <option value="sales">Excel: Doanh thu</option>
+            <option value="inventory">Excel: Tồn kho</option>
+            <option value="debt">Excel: Công nợ</option>
           </select>
           <button
             type="button"
@@ -133,14 +133,14 @@ export const ReportsPage: React.FC = () => {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
-          label="Doanh thu (UC29)"
+          label="Doanh thu"
           value={formatCompactVND(salesSummary.tong_doanh_thu ?? 0)}
           hint={`${formatNumber(salesSummary.tong_don_da_giao ?? 0)} đơn đã giao`}
           tone="cobalt"
           icon={<BarChart3 className="w-5 h-5 text-[#BEF264]" />}
         />
         <KpiCard
-          label="Tổng tồn 3 Kho (UC30)"
+          label="Tổng tồn 3 Kho"
           value={formatNumber(invSummary.tong_ton_kha_dung ?? 0)}
           hint={`Giá trị: ${formatCompactVND(invSummary.gia_tri_ton_kho ?? 0)}`}
           tone="lime"
@@ -154,7 +154,7 @@ export const ReportsPage: React.FC = () => {
           icon={<AlertTriangle className="w-5 h-5 text-[#92400E]" />}
         />
         <KpiCard
-          label="Tổng Công nợ (UC31)"
+          label="Tổng Công nợ"
           value={formatCompactVND(debtSummary.tong_cong_no_hien_tai ?? 0)}
           hint={`${debtSummary.so_dai_ly_canh_bao_80pct ?? 0} đại lý cảnh báo ≥80%`}
           tone="error"
@@ -162,15 +162,14 @@ export const ReportsPage: React.FC = () => {
         />
       </div>
 
-      {/* UC29: Sales by Warehouse + Top SKUs */}
+      {/* Sales by Warehouse + Top SKUs */}
       {sales && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-6 kinetic-card p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-display font-extrabold text-base">
-                Doanh thu theo Kho 3 Miền (UC29)
+                Doanh thu theo Kho 3 Miền
               </h2>
-              <StatusPill tone="cobalt" label="UC29" />
             </div>
             {byWarehouse.length === 0 ? (
               <EmptyBox title="Chưa có dữ liệu doanh thu theo kho" />
@@ -199,7 +198,7 @@ export const ReportsPage: React.FC = () => {
 
           <div className="lg:col-span-6 kinetic-card p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-display font-extrabold text-base">Top SKU Bán chạy (UC29)</h2>
+              <h2 className="font-display font-extrabold text-base">Top SKU Bán chạy</h2>
               <StatusPill tone="lime" label="TOP SKU" />
             </div>
             {topProducts.length === 0 ? (
@@ -236,15 +235,14 @@ export const ReportsPage: React.FC = () => {
         </div>
       )}
 
-      {/* UC30: 3-Warehouse Stock Risk & UC31: Overdue Debt */}
+      {/* 3-Warehouse Stock Risk & Overdue Debt */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {inventoryRep && (
           <div className="lg:col-span-5 kinetic-card p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-display font-extrabold text-base">
-                Phân bổ &amp; Rủi ro Tồn kho 3 Miền (UC30)
+                Phân bổ &amp; Rủi ro Tồn kho 3 Miền
               </h2>
-              <StatusPill tone="warn" label="UC30" />
             </div>
             {stockByWarehouse.length === 0 ? (
               <EmptyBox title="Chưa có dữ liệu tồn kho" />
@@ -287,9 +285,8 @@ export const ReportsPage: React.FC = () => {
           <div className="lg:col-span-7 kinetic-card p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-display font-extrabold text-base">
-                Bảng Theo dõi Công nợ Đại lý &amp; Cảnh báo Trễ hạn (UC31)
+                Bảng Theo dõi Công nợ Đại lý &amp; Cảnh báo Trễ hạn
               </h2>
-              <StatusPill tone="error" label="UC31" />
             </div>
             {overdueDealers.length === 0 ? (
               <EmptyBox title="Không có đại lý nợ" />

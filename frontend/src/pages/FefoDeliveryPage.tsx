@@ -33,13 +33,13 @@ export const FefoDeliveryPage: React.FC = () => {
   const [fefoPreview, setFefoPreview] = useState<any | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
 
-  // Transaction Lock 2nd-check Confirmation Modal (UC21)
+  // Transaction Lock 2nd-check Confirmation Modal
   const [lockModalOpen, setLockModalOpen] = useState(false);
   const [lockConfirmed, setLockConfirmed] = useState(false);
   const [shipNote, setShipNote] = useState('Xuất kho FEFO ưu tiên HSD sớm nhất');
   const [shippingBusy, setShippingBusy] = useState(false);
 
-  // Delivery confirmation (UC22 + UC23)
+  // Delivery confirmation
   const [deliverBusyId, setDeliverBusyId] = useState<number | null>(null);
 
   const [loading, setLoading] = useState(true);
@@ -113,7 +113,7 @@ export const FefoDeliveryPage: React.FC = () => {
       setFefoPreview(null);
       setNotice({
         type: 'success',
-        message: `Đã xuất kho FEFO thành công cho đơn ${selectedOrder.ma_don || `#${selectedOrder.id}`} (UC21). Phiếu xuất chuyển sang Chờ giao.`,
+        message: `Đã xuất kho FEFO thành công cho đơn ${selectedOrder.ma_don || `#${selectedOrder.id}`}. Phiếu xuất chuyển sang Chờ giao.`,
       });
       await loadData();
     } catch (err: any) {
@@ -133,7 +133,7 @@ export const FefoDeliveryPage: React.FC = () => {
       await api.post(`/api/orders/shipments/${shipment.id}/deliver`, {});
       setNotice({
         type: 'success',
-        message: `Đã xác nhận giao hàng phiếu ${shipment.ma_phieu || `#${shipment.id}`} (UC22) và tự động ghi sổ Công nợ (UC23).`,
+        message: `Đã xác nhận giao hàng phiếu ${shipment.ma_phieu || `#${shipment.id}`} và tự động ghi sổ Công nợ.`,
       });
       await loadData();
     } catch (err: any) {
@@ -202,14 +202,14 @@ export const FefoDeliveryPage: React.FC = () => {
           label="Đơn đã duyệt chờ xuất FEFO"
           value={approvedOrders.length}
           tone={approvedOrders.length > 0 ? 'warn' : 'white'}
-          hint="Thủ kho xem phân bổ lô & xuất FEFO (UC21)"
+          hint="Thủ kho xem phân bổ lô & xuất FEFO"
           icon={<PackageCheck className="w-5 h-5 text-[#92400E]" />}
         />
         <KpiCard
-          label="Phiếu xuất đang chờ giao (UC22)"
+          label="Phiếu xuất đang chờ giao"
           value={pendingDeliver}
           tone="cobalt"
-          hint="NV Kho xác nhận giao -> tự động ghi nợ (UC23)"
+          hint="NV Kho xác nhận giao -> tự động ghi nợ"
           icon={<Truck className="w-5 h-5 text-[#BEF264]" />}
         />
         <KpiCard
@@ -232,7 +232,7 @@ export const FefoDeliveryPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="font-display font-extrabold text-base">
-                1. Đơn chờ xuất kho FEFO (UC21)
+                1. Đơn chờ xuất kho FEFO
               </h2>
               <button type="button" onClick={loadData} className="kinetic-btn-secondary py-1 px-2.5 text-xs">
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -361,7 +361,7 @@ export const FefoDeliveryPage: React.FC = () => {
                   <div className="flex justify-end">
                     <button type="button" onClick={openLockModal} className="kinetic-btn-primary">
                       <Lock className="w-4 h-4" />
-                      <span>Khóa giao dịch &amp; Xuất kho FEFO (UC21)</span>
+                      <span>Khóa giao dịch &amp; Xuất kho FEFO</span>
                     </button>
                   </div>
                 )}
@@ -371,15 +371,15 @@ export const FefoDeliveryPage: React.FC = () => {
         </div>
       )}
 
-      {/* Shipments Delivery Confirmation Queue (UC22 + UC23) */}
+      {/* Shipments Delivery Confirmation Queue */}
       <div className="space-y-3 pt-2">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-display font-extrabold text-lg">
-              3. Danh sách Phiếu xuất &amp; Xác nhận Giao hàng (UC22 · UC23)
+              3. Danh sách Phiếu xuất &amp; Xác nhận Giao hàng
             </h2>
             <p className="text-xs text-[#475569]">
-              Khi Nhân viên kho bấm <b>Xác nhận Đã giao</b>, hệ thống tự động chốt Sổ Công nợ đại lý (UC23).
+              Khi Nhân viên kho bấm <b>Xác nhận Đã giao</b>, hệ thống tự động chốt Sổ Công nợ đại lý.
             </p>
           </div>
           <StatusPill tone="cobalt" label={`${shipments.length} phiếu xuất`} />
@@ -399,7 +399,7 @@ export const FefoDeliveryPage: React.FC = () => {
                   <th>Ngày xuất</th>
                   <th className="text-right">Giá trị</th>
                   <th>Trạng thái</th>
-                  <th className="text-right">Giao hàng (UC22·23)</th>
+                  <th className="text-right">Giao hàng</th>
                 </tr>
               </thead>
               <tbody>

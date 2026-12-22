@@ -91,7 +91,7 @@ export const CreateOrderPage: React.FC = () => {
     [cart]
   );
 
-  // Live POST /api/orders/check-credit (UC17)
+  // Live POST /api/orders/check-credit
   useEffect(() => {
     const validItems = cart.filter((c) => c.hang_hoa_id && Number(c.so_luong) > 0);
     if (!selectedDealerId || validItems.length === 0) {
@@ -196,13 +196,13 @@ export const CreateOrderPage: React.FC = () => {
       const data = res?.data || res;
       setNotice({
         type: 'success',
-        message: `Đã đặt đơn hàng ${data?.ma_don || ''} thành công (UC16)! Đơn đang chờ TP Kinh doanh duyệt.`,
+        message: `Đã đặt đơn hàng ${data?.ma_don || ''} thành công! Đơn đang chờ TP Kinh doanh duyệt.`,
       });
       setTimeout(() => navigate('/orders'), 900);
     } catch (err: any) {
       setNotice({
         type: 'error',
-        message: err?.message || 'Đơn hàng bị từ chối do vượt hạn mức tín dụng hoặc lỗi dữ liệu (UC17).',
+        message: err?.message || 'Đơn hàng bị từ chối do vượt hạn mức tín dụng hoặc lỗi dữ liệu.',
       });
     } finally {
       setSubmitting(false);
@@ -216,12 +216,11 @@ export const CreateOrderPage: React.FC = () => {
       <form onSubmit={handleSubmitOrder} className="lg:col-span-7 kinetic-card p-6 space-y-5">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="font-display font-extrabold text-lg">Lập Đơn đặt hàng Đại lý (UC16)</h2>
+            <h2 className="font-display font-extrabold text-lg">Lập Đơn đặt hàng Đại lý</h2>
             <p className="text-xs text-[#475569]">
               Hệ thống tự động kiểm tra hạn mức tín dụng trực tiếp mỗi khi thay đổi số lượng.
             </p>
           </div>
-          <StatusPill tone="cobalt" label="UC16 · UC17" />
         </div>
 
         {notice && (
@@ -354,7 +353,7 @@ export const CreateOrderPage: React.FC = () => {
         </div>
       </form>
 
-      {/* Live Credit Check Gauge (UC17) */}
+      {/* Live Credit Check Gauge */}
       <div className="lg:col-span-5 space-y-4">
         <div
           className={`border-2 border-[#0F172A] rounded-xl shadow-[4px_4px_0_#0F172A] p-6 space-y-4 ${
@@ -364,7 +363,7 @@ export const CreateOrderPage: React.FC = () => {
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#475569]">
-                KIỂM TRA TÍN DỤNG LIVE (UC17)
+                KIỂM TRA TÍN DỤNG LIVE
               </div>
               <h3 className="font-display font-extrabold text-xl text-[#0F172A] mt-0.5">
                 {checkingCredit
@@ -427,11 +426,11 @@ export const CreateOrderPage: React.FC = () => {
                 Vượt hạn mức cho phép: <span className="font-mono text-sm">{formatVND(deficit)}</span>
               </div>
               <p className="text-xs text-[#475569]">
-                Đại lý cần thanh toán bớt công nợ hiện tại (UC27) hoặc giảm số lượng hàng đặt để đủ điều kiện duyệt đơn.
+                Đại lý cần thanh toán bớt công nợ hiện tại hoặc giảm số lượng hàng đặt để đủ điều kiện duyệt đơn.
               </p>
               <Link to="/debt" className="kinetic-btn-primary w-full text-xs">
                 <CreditCard className="w-4 h-4" />
-                <span>Chuyển tới Thanh toán Công nợ (UC27)</span>
+                <span>Chuyển tới Thanh toán Công nợ</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

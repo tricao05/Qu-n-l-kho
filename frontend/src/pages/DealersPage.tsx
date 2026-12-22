@@ -21,7 +21,7 @@ export const DealersPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  // Dealer CRUD modal (UC09)
+  // Dealer CRUD modal
   const [dealerModal, setDealerModal] = useState(false);
   const [editingDealer, setEditingDealer] = useState<any | null>(null);
   const [dMa, setDMa] = useState('');
@@ -34,7 +34,7 @@ export const DealersPage: React.FC = () => {
   const [dHanMuc, setDHanMuc] = useState('250000000');
   const [saving, setSaving] = useState(false);
 
-  // Credit Limit modal (UC24)
+  // Credit Limit modal
   const [limitModal, setLimitModal] = useState(false);
   const [limitDealer, setLimitDealer] = useState<any | null>(null);
   const [newLimit, setNewLimit] = useState('');
@@ -132,7 +132,7 @@ export const DealersPage: React.FC = () => {
       });
       setNotice({
         type: 'success',
-        message: `Đã điều chỉnh hạn mức cho ${limitDealer.ten_dai_ly} thành ${formatVND(newLimit)} (UC24).`,
+        message: `Đã điều chỉnh hạn mức cho ${limitDealer.ten_dai_ly} thành ${formatVND(newLimit)}.`,
       });
       setLimitModal(false);
       await loadDealers();
@@ -179,7 +179,7 @@ export const DealersPage: React.FC = () => {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-xs font-semibold text-[#475569]">
-          Kế toán quản lý hồ sơ đại lý (UC09); TP Kinh doanh điều chỉnh Hạn mức tín dụng (UC24).
+          Kế toán quản lý hồ sơ đại lý; TP Kinh doanh điều chỉnh Hạn mức tín dụng.
         </div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={loadDealers} className="kinetic-btn-secondary py-1.5 px-3 text-xs">
@@ -189,7 +189,7 @@ export const DealersPage: React.FC = () => {
           {canEditDealer && (
             <button type="button" onClick={() => openDealerModal()} className="kinetic-btn-lime py-1.5 px-3 text-xs">
               <Plus className="w-3.5 h-3.5" />
-              Thêm Đại lý (UC09)
+              Thêm Đại lý
             </button>
           )}
         </div>
@@ -288,7 +288,7 @@ export const DealersPage: React.FC = () => {
       <Modal
         open={dealerModal}
         onClose={() => setDealerModal(false)}
-        title={editingDealer ? `Cập nhật ${editingDealer.ma_dai_ly}` : 'Thêm Đại lý mới (UC09)'}
+        title={editingDealer ? `Cập nhật ${editingDealer.ma_dai_ly}` : 'Thêm Đại lý mới'}
       >
         <form onSubmit={handleSaveDealer} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -391,11 +391,11 @@ export const DealersPage: React.FC = () => {
         </form>
       </Modal>
 
-      {/* Credit Limit Modal (UC24) */}
+      {/* Credit Limit Modal */}
       <Modal
         open={limitModal}
         onClose={() => setLimitModal(false)}
-        title={`Điều chỉnh Hạn mức Tín dụng (UC24)`}
+        title="Điều chỉnh Hạn mức Tín dụng"
         subtitle={limitDealer ? `${limitDealer.ma_dai_ly} · ${limitDealer.ten_dai_ly}` : ''}
       >
         {limitDealer && (

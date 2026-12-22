@@ -90,7 +90,7 @@ export const DebtPage: React.FC = () => {
       });
       setNotice({
         type: 'success',
-        message: `Đã ghi nhận thu ${formatVND(amount)} (UC27) và mở khóa lại hạn mức tín dụng tương ứng.`,
+        message: `Đã ghi nhận thu ${formatVND(amount)} và mở khóa lại hạn mức tín dụng tương ứng.`,
       });
       await Promise.all([loadSummary(), loadLedger(selectedDealerId)]);
     } catch (err: any) {
@@ -134,13 +134,13 @@ export const DebtPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Top Hero Cobalt Card + 6-Month Vector Bar Chart (UC28) */}
+      {/* Top Hero Cobalt Card + 6-Month Vector Bar Chart */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <div className="lg:col-span-5 kinetic-card-cobalt p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <span className="kinetic-pill bg-[#BEF264] text-[#0F172A] font-mono">
-                TỔNG CÔNG NỢ · UC28
+                TỔNG CÔNG NỢ
               </span>
               <Wallet className="w-6 h-6 text-[#BEF264]" />
             </div>
@@ -224,13 +224,13 @@ export const DebtPage: React.FC = () => {
         <ToastBanner type={notice.type} message={notice.message} onClose={() => setNotice(null)} />
       )}
 
-      {/* Dealer selector + UC27 Record Payment + Dealer Ledger */}
+      {/* Dealer selector + Record Payment + Dealer Ledger */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 kinetic-card p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-display font-extrabold text-base">
-                {canRecordPayment ? 'Ghi nhận Thanh toán (UC27)' : 'Thông tin Hạn mức Đại lý'}
+                {canRecordPayment ? 'Ghi nhận Thanh toán' : 'Thông tin Hạn mức Đại lý'}
               </h3>
               <p className="text-xs text-[#475569]">
                 Thu tiền sau giao hàng giúp mở khóa hạn mức đặt đơn mới.
@@ -340,7 +340,7 @@ export const DebtPage: React.FC = () => {
 
               <button type="submit" disabled={submittingPay} className="kinetic-btn-primary w-full">
                 <CreditCard className="w-4 h-4" />
-                <span>{submittingPay ? 'Đang ghi sổ...' : 'Xác nhận Thu tiền (UC27)'}</span>
+                <span>{submittingPay ? 'Đang ghi sổ...' : 'Xác nhận Thu tiền'}</span>
               </button>
             </form>
           )}

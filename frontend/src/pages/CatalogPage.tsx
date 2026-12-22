@@ -196,7 +196,7 @@ export const CatalogPage: React.FC = () => {
             }`}
           >
             <Package className="w-3.5 h-3.5" />
-            Hàng hóa FMCG ({products.length}) · UC07
+            Hàng hóa FMCG ({products.length})
           </button>
           <button
             type="button"
@@ -206,7 +206,7 @@ export const CatalogPage: React.FC = () => {
             }`}
           >
             <Building2 className="w-3.5 h-3.5" />
-            Nhà cung cấp ({suppliers.length}) · UC08
+            Nhà cung cấp ({suppliers.length})
           </button>
         </div>
 
@@ -351,7 +351,7 @@ export const CatalogPage: React.FC = () => {
       <Modal
         open={prodModalOpen}
         onClose={() => setProdModalOpen(false)}
-        title={editingProd ? `Sửa SKU ${editingProd.ma_hang}` : 'Thêm Hàng hóa mới (UC07)'}
+        title={editingProd ? `Sửa SKU ${editingProd.ma_hang}` : 'Thêm Hàng hóa mới'}
       >
         <form onSubmit={handleSaveProduct} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -460,7 +460,7 @@ export const CatalogPage: React.FC = () => {
       <Modal
         open={supModalOpen}
         onClose={() => setSupModalOpen(false)}
-        title={editingSup ? `Sửa NCC ${editingSup.ma_ncc}` : 'Thêm Nhà cung cấp mới (UC08)'}
+        title={editingSup ? `Sửa NCC ${editingSup.ma_ncc}` : 'Thêm Nhà cung cấp mới'}
       >
         <form onSubmit={handleSaveSupplier} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

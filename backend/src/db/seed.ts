@@ -1142,7 +1142,7 @@ async function seed() {
     const [dh7] = await conn.query<ResultSetHeader>(
       `INSERT INTO don_hang (ma_don, dai_ly_id, kho_id, nguoi_tao_id, ngay_dat, tong_tien, trang_thai, ghi_chu)
        VALUES (?, ?, ?, ?, ?, ?, 'CHO_DUYET', ?)`,
-      ['DH-2026-0007', dealerIdMap['DL-179'], khoIdMap['KHO-HCM'], tpkdId, formatDateTime(addDays(today, -1)), dh7Total, 'Đơn chờ TPKD duyệt (UC18)'],
+      ['DH-2026-0007', dealerIdMap['DL-179'], khoIdMap['KHO-HCM'], tpkdId, formatDateTime(addDays(today, -1)), dh7Total, 'Đơn chờ TPKD duyệt'],
     );
     await conn.query(
       `INSERT INTO ct_don_hang (don_hang_id, hang_hoa_id, so_luong, don_gia, thanh_tien) VALUES
@@ -1160,7 +1160,7 @@ async function seed() {
     const [dh8] = await conn.query<ResultSetHeader>(
       `INSERT INTO don_hang (ma_don, dai_ly_id, kho_id, nguoi_tao_id, nguoi_duyet_id, ngay_dat, ngay_duyet, tong_tien, trang_thai, ghi_chu)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'DA_DUYET', ?)`,
-      ['DH-2026-0008', dealerIdMap['DL-001'], khoIdMap['KHO-HN'], tpkdId, tpkdId, formatDateTime(addDays(today, -2)), formatDateTime(addDays(today, -1)), dh8Total, 'Đơn đã duyệt sẵn sàng xuất kho FEFO (UC21)'],
+      ['DH-2026-0008', dealerIdMap['DL-001'], khoIdMap['KHO-HN'], tpkdId, tpkdId, formatDateTime(addDays(today, -2)), formatDateTime(addDays(today, -1)), dh8Total, 'Đơn đã duyệt sẵn sàng xuất kho FEFO'],
     );
     await conn.query(
       `INSERT INTO ct_don_hang (don_hang_id, hang_hoa_id, so_luong, don_gia, thanh_tien) VALUES
@@ -1177,7 +1177,7 @@ async function seed() {
     const [dh9] = await conn.query<ResultSetHeader>(
       `INSERT INTO don_hang (ma_don, dai_ly_id, kho_id, nguoi_tao_id, nguoi_duyet_id, ngay_dat, ngay_duyet, tong_tien, trang_thai, ghi_chu)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'DA_XUAT_KHO', ?)`,
-      ['DH-2026-0009', dealerIdMap['DL-005'], khoIdMap['KHO-HN'], tpkdId, tpkdId, formatDateTime(addDays(today, -3)), formatDateTime(addDays(today, -2)), dh9Total, 'Đơn đã xuất kho chờ xác nhận giao hàng (UC22)'],
+      ['DH-2026-0009', dealerIdMap['DL-005'], khoIdMap['KHO-HN'], tpkdId, tpkdId, formatDateTime(addDays(today, -3)), formatDateTime(addDays(today, -2)), dh9Total, 'Đơn đã xuất kho chờ xác nhận giao hàng'],
     );
     await conn.query(
       `INSERT INTO ct_don_hang (don_hang_id, hang_hoa_id, so_luong, don_gia, thanh_tien) VALUES

@@ -70,7 +70,7 @@ export const OrdersPage: React.FC = () => {
       await api.post(`/api/orders/${order.id}/approve`, {});
       setNotice({
         type: 'success',
-        message: `Đã duyệt đơn ${order.ma_don || `#${order.id}`} (UC18). Thủ kho có thể xuất FEFO ngay.`,
+        message: `Đã duyệt đơn ${order.ma_don || `#${order.id}`}. Thủ kho có thể xuất FEFO ngay.`,
       });
       await loadOrders();
     } catch (err: any) {
@@ -98,8 +98,8 @@ export const OrdersPage: React.FC = () => {
         type: 'success',
         message:
           mode === 'reject'
-            ? `Đã từ chối đơn ${order.ma_don || `#${order.id}`} (UC18).`
-            : `Đã hủy đơn ${order.ma_don || `#${order.id}`} và giải phóng công nợ tạm tính (UC19).`,
+            ? `Đã từ chối đơn ${order.ma_don || `#${order.id}`}.`
+            : `Đã hủy đơn ${order.ma_don || `#${order.id}`} và giải phóng công nợ tạm tính.`,
       });
       setActionModal(null);
       setReason('');
@@ -121,7 +121,7 @@ export const OrdersPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard label="Tổng đơn hàng" value={orders.length} tone="cobalt" />
         <KpiCard
-          label="Chờ TPKD duyệt (UC18)"
+          label="Chờ TPKD duyệt"
           value={pendingCount}
           tone={pendingCount > 0 ? 'warn' : 'white'}
         />
@@ -160,7 +160,7 @@ export const OrdersPage: React.FC = () => {
           {canCreate && (
             <Link to="/orders/new" className="kinetic-btn-lime py-1.5 px-3 text-xs">
               <Plus className="w-3.5 h-3.5" />
-              Tạo đơn hàng (UC16)
+              Tạo đơn hàng
             </Link>
           )}
         </div>
@@ -343,7 +343,7 @@ export const OrdersPage: React.FC = () => {
         title={
           actionModal?.mode === 'reject'
             ? `Từ chối Đơn ${actionModal?.order?.ma_don || ''}`
-            : `Hủy Đơn trước khi giao (UC19)`
+            : `Hủy Đơn trước khi giao`
         }
         subtitle={
           actionModal?.mode === 'cancel'
